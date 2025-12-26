@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to right, rgb(10, 10, 150));
+        }
+        .container {
+            background-color: lightblue;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        h1 {
+            margin-bottom: 15px;
+        }
+        input {
+            padding: 8px;
+        }
+        #result {
+            font-size: 19px;
+            margin-top: 5px;
+        }
+        button {
+            background-color: lightgrey;
+            padding: 8px 12px;
+            border: none;
+            color: rgb(2, 40, 40);
+            font-weight: 500;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: rgb(200, 200, 200);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Age Calculator</h1>
+        <label for="dob">Enter your birth date:</label>
+        <input type="date" id="dob" />
+        <button onclick="calculateAge()">Calculate</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function calculateAge() {
+            let date = document.getElementById("dob").value;
+
+            if (date === "") {
+                document.getElementById("result").innerHTML = "Please enter your birth date";
+                return;
+            }
+
+            let birthDate = new Date(date);
+            let todayDate = new Date();
+
+            let years = todayDate.getFullYear() - birthDate.getFullYear();
+            let months = todayDate.getMonth() - birthDate.getMonth();
+            let days = todayDate.getDate() - birthDate.getDate();
+
+            if (days < 0) {
+                months--;
+                let lastMonthDays = new Date(todayDate.getFullYear(), todayDate.getMonth(), 0).getDate();
+                days += lastMonthDays;
+            }
+
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            document.getElementById("result").innerHTML = `You are ${years} years, ${months} months, ${days} days old.`;
+        }
+    </script>
+</body>
+</html>
